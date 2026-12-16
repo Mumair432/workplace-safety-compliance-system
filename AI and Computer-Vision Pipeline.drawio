@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="R9x591uxJIUqS0lcTseW">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Camera frame&#xa;+ pre-processing&#xa;(resize, ROI mask)" vertex="1">
+          <mxGeometry height="75" width="160" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="YOLO26s detector&#xa;person · inventory&#xa;pallet · chair/table&#xa;bag · phone · extinguisher" vertex="1">
+          <mxGeometry height="105" width="210" x="240" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="ByteTrack&#xa;persistent&#xa;track IDs" vertex="1">
+          <mxGeometry height="85" width="120" x="510" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#334155;" value="Scheduler:&#xa;secondary&#xa;model needed?" vertex="1">
+          <mxGeometry height="135" width="240" x="710" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="PPE model&#xa;hairnet · gloves&#xa;beard net&#xa;(person/head/hand crops)" vertex="1">
+          <mxGeometry height="115" width="230" x="450" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="YOLO26-Pose&#xa;keypoints&#xa;(person crops)" vertex="1">
+          <mxGeometry height="95" width="170" x="740" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Fire–Smoke&#xa;model&#xa;(frame or ROI)" vertex="1">
+          <mxGeometry height="95" width="165" x="945" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Spatial reasoning&#xa;zones · overlap&#xa;distance" vertex="1">
+          <mxGeometry height="90" width="180" x="450" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Temporal reasoning&#xa;persistence · velocity&#xa;hysteresis" vertex="1">
+          <mxGeometry height="90" width="190" x="690" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Safety&#xa;rule engine" vertex="1">
+          <mxGeometry height="75" width="140" x="935" y="492" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#334155;" value="Confirmed?" vertex="1">
+          <mxGeometry height="75" width="145" x="1140" y="492" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#D1E2D1;strokeColor=#334155;" value="Violation event&#xa;+ evidence + alert" vertex="1">
+          <mxGeometry height="75" width="175" x="1025" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="rounded=1;arcSize=35;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Retain state /&#xa;discard" vertex="1">
+          <mxGeometry height="75" width="155" x="1225" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n1" style="endArrow=classic;html=1;" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" style="endArrow=classic;html=1;" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n3" style="endArrow=classic;html=1;" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n4" style="endArrow=classic;html=1;" target="n5" value="person / ROI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n4" style="endArrow=classic;html=1;" target="n6" value="person">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n4" style="endArrow=classic;html=1;" target="n7" value="ROI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n5" style="endArrow=classic;html=1;" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n6" style="endArrow=classic;html=1;" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n7" style="endArrow=classic;html=1;" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n8" style="endArrow=classic;html=1;" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n9" style="endArrow=classic;html=1;" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="n10" style="endArrow=classic;html=1;" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="n11" style="endArrow=classic;html=1;" target="n12" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="n11" style="endArrow=classic;html=1;" target="n13" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

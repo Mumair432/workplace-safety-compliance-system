@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="XA4jecA1_6-OFSH3mARq">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;" value="UML COMPONENT DIAGRAM — WORKPLACE SAFETY MONITORING" vertex="1">
+          <mxGeometry height="35" width="1480" x="60" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_cam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontStyle=1;" value="«external source»&#xa;IP Cameras / RTSP" vertex="1">
+          <mxGeometry height="65" width="320" x="90" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sub_ai" parent="1" style="rounded=0;dashed=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748B;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;" value="«subsystem» AI Monitoring Service (Python / PyTorch / CUDA)" vertex="1">
+          <mxGeometry height="540" width="880" x="45" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ingest" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Stream Ingestion &amp; Frame Decoder&#xa;RTSP capture, resize, ROI mask" vertex="1">
+          <mxGeometry height="60" width="310" x="35" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sched" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Adaptive Multi-Camera Scheduler&#xa;L1–L5 scheduling, P0–P3 priorities" vertex="1">
+          <mxGeometry height="60" width="310" x="35" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mon" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Resource &amp; Health Monitor&#xa;FPS, latency, GPU/VRAM, dropped frames" vertex="1">
+          <mxGeometry height="60" width="360" x="480" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c_perc" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Perception Pipeline&#xa;YOLO26s · YOLO26-Pose · PPE · Fire/Smoke" vertex="1">
+          <mxGeometry height="60" width="385" x="35" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="c_track" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="ByteTrack + Track State Memory&#xa;Persistent IDs &amp; temporal trajectories" vertex="1">
+          <mxGeometry height="60" width="310" x="35" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rule" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Spatial-Temporal Safety Rule Engine&#xa;Rules R1–R12, persistence &amp; hysteresis" vertex="1">
+          <mxGeometry height="60" width="310" x="35" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="c_evtmgr" parent="sub_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Violation De-duplication &amp; Event Manager&#xa;Confirm, deduplicate, alert dispatch" vertex="1">
+          <mxGeometry height="60" width="360" x="480" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="sub_ai" source="c_ingest" style="endArrow=classic;html=1;" target="c_sched" value="IFrameFeed (frames + cameraId)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="sub_ai" source="c_mon" style="endArrow=classic;html=1;" target="c_sched" value="IResourceMetrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="sub_ai" source="c_sched" style="endArrow=classic;html=1;" target="c_perc" value="IInferencePlan (models, intervals, ROIs)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="sub_ai" source="c_perc" style="endArrow=classic;html=1;" target="c_track" value="IDetectionOutput (boxes, pose, PPE, hazard)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="sub_ai" source="c_track" style="endArrow=classic;html=1;" target="c_rule" value="ITrackStateStream (trackIds + history)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="sub_ai" source="c_rule" style="endArrow=classic;html=1;" target="c_evtmgr" value="IRuleEvaluation (candidates)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="sub_ai" source="c_rule" style="endArrow=classic;dashed=1;html=1;rounded=1;" target="c_sched" value="IEscalationSignal (suspicion)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_evstore" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3EFE3;strokeColor=#15803D;" value="Evidence Snapshot Store&#xa;«file system» Local disk JPEG/PNG files" vertex="1">
+          <mxGeometry height="70" width="340" x="75" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ui" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;" value="React Web Dashboard&#xa;Next.js UI · Live View, Alerts, Config, Health" vertex="1">
+          <mxGeometry height="75" width="360" x="1050" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="sub_app" parent="1" style="rounded=0;dashed=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748B;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;" value="«subsystem» Application Backend &amp; Data Layer" vertex="1">
+          <mxGeometry height="335" width="935" x="615" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api" parent="sub_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="FastAPI Application / REST + WebSocket&#xa;API Gateway &amp; Real-Time Event Broker" vertex="1">
+          <mxGeometry height="60" width="460" x="435" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cam_mgmt" parent="sub_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Camera &amp; Zone Management&#xa;Profiles, Zones, Camera_Rule CRUD" vertex="1">
+          <mxGeometry height="60" width="290" x="40" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c_evt_api" parent="sub_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Event / Alert Management API&#xa;History, Ack, Evidence retrieval" vertex="1">
+          <mxGeometry height="60" width="280" x="355" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c_auth" parent="sub_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Authentication &amp; RBAC&#xa;Admin / Officer / Viewer" vertex="1">
+          <mxGeometry height="60" width="235" x="660" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pg" parent="sub_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" value="PostgreSQL Operational Data&#xa;«database» Operational tables only" vertex="1">
+          <mxGeometry height="65" width="450" x="255" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="ext_cam" style="endArrow=classic;html=1;" target="c_ingest" value="IRTSPStream (video frames)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="c_evtmgr" style="endArrow=classic;html=1;rounded=1;" target="c_evstore" value="IEvidenceWrite (save snapshot)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="c_evtmgr" style="endArrow=classic;html=1;rounded=1;" target="c_api" value="IEventIngest (confirmed violation + alert)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="c_ui" style="endArrow=classic;startArrow=classic;html=1;rounded=1;" target="c_api" value="IRestApi &amp; IWebSocketEvents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="c_cam_mgmt" style="endArrow=classic;dashed=1;html=1;rounded=1;" target="c_sched" value="IProfileSync (updated rules/zones)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="c_evt_api" style="endArrow=classic;dashed=1;html=1;rounded=1;" target="c_evstore" value="IEvidenceRead (authorised path)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

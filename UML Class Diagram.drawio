@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="qBLZPMwi5R6WgtOlY2Dh">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;" value="Figure 7 — UML Class Diagram (core domain and services)" vertex="1">
+          <mxGeometry height="35" width="880" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="Camera&#xa;──────────&#xa;+ cameraId: int&#xa;+ cameraName: string&#xa;+ status: string&#xa;+ profileJson: JSON" vertex="1">
+          <mxGeometry height="100" width="210" x="290" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="c_zone" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="Zone&#xa;──────────&#xa;+ zoneId: int&#xa;+ zoneType: string&#xa;+ geometryJson: JSON" vertex="1">
+          <mxGeometry height="80" width="200" x="70" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="CameraRule&#xa;──────────&#xa;+ cameraRuleId: int&#xa;+ ruleCode: string&#xa;+ enabled: bool" vertex="1">
+          <mxGeometry height="80" width="190" x="310" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="c_role" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="Role&#xa;──────────&#xa;+ roleId: int&#xa;+ roleName: string" vertex="1">
+          <mxGeometry height="65" width="175" x="90" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="c_viol" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="Violation&#xa;──────────&#xa;+ violationId: int&#xa;+ violationType: string&#xa;+ severity: string&#xa;+ status: string&#xa;+ startedAt: datetime&#xa;+ endedAt: datetime" vertex="1">
+          <mxGeometry height="135" width="205" x="330" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="c_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="User&#xa;──────────&#xa;+ userId: int&#xa;+ username: string&#xa;+ passwordHash: string&#xa;+ isActive: bool&#xa;──────────&#xa;+ authenticate()" vertex="1">
+          <mxGeometry height="125" width="215" x="70" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="c_alert" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="Alert&#xa;──────────&#xa;+ alertId: int&#xa;+ severity: string&#xa;+ status: string&#xa;+ createdAt: datetime&#xa;+ resolvedAt: datetime" vertex="1">
+          <mxGeometry height="115" width="205" x="330" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ack" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=8;" value="AlertAck&#xa;──────────&#xa;+ ackId: int&#xa;+ acknowledgedAt: datetime&#xa;+ note: string" vertex="1">
+          <mxGeometry height="80" width="215" x="175" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="s_sched" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6D8EA;strokeColor=#334155;align=left;spacingLeft=8;" value="AdaptiveScheduler&#xa;──────────&#xa;+ schedule()&#xa;+ escalate()" vertex="1">
+          <mxGeometry height="70" width="185" x="680" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pipe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6D8EA;strokeColor=#334155;align=left;spacingLeft=8;" value="DetectionPipeline&#xa;──────────&#xa;+ detect()&#xa;+ track()" vertex="1">
+          <mxGeometry height="70" width="185" x="680" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="s_eng" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6D8EA;strokeColor=#334155;align=left;spacingLeft=8;" value="SafetyRuleEngine&#xa;──────────&#xa;+ evaluate()&#xa;+ confirm()" vertex="1">
+          <mxGeometry height="70" width="185" x="680" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="s_mgr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6D8EA;strokeColor=#334155;align=left;spacingLeft=8;" value="EventManager&#xa;──────────&#xa;+ deduplicate()&#xa;+ createEvent()" vertex="1">
+          <mxGeometry height="70" width="185" x="680" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="c_cam" style="endArrow=classic;html=1;rounded=1;" target="c_zone" value="1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="c_cam" style="endArrow=classic;html=1;rounded=1;" value="1 to 0..*">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;" value="1 to 0..*">
+          <mxGeometry relative="1" x="0.5672" y="8" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="426.74" y="250" />
+              <mxPoint x="439.24" y="320" />
+            </Array>
+            <mxPoint x="410.99925925925936" y="165" as="sourcePoint" />
+            <mxPoint x="450" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="c_zone" style="endArrow=classic;html=1;rounded=1;" target="c_viol" value="0..1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="c_role" style="endArrow=classic;html=1;" target="c_user" value="1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" edge="1" parent="1" source="c_viol" style="endArrow=classic;html=1;" target="c_alert" value="1 to 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" edge="1" parent="1" source="c_user" style="endArrow=classic;html=1;rounded=1;" target="c_ack" value="1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" edge="1" parent="1" source="c_alert" style="endArrow=classic;html=1;rounded=1;" target="c_ack" value="1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="s_sched" style="endArrow=classic;dashed=1;html=1;" target="s_pipe" value="inference plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="s_pipe" style="endArrow=classic;dashed=1;html=1;" target="s_eng" value="detections / tracks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="s_eng" style="endArrow=classic;dashed=1;html=1;" target="s_mgr" value="confirmed event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

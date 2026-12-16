@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="NqZ0zkOgfa8LcaoiFnEU">
+    <mxGraphModel dx="893" dy="376" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;" value="ENTITY RELATIONSHIP DIAGRAM — OPERATIONAL DATABASE SCHEMA (POSTGRESQL)" vertex="1">
+          <mxGeometry height="30" width="940" x="80" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#475569;" value="Excludes raw video frames, model weights, training datasets &amp; per-frame tracks (in-memory only)" vertex="1">
+          <mxGeometry height="20" width="940" x="80" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="CAMERA&#xa;BIGINT | camera_id | PK&#xa;VARCHAR | camera_name |&#xa;TEXT | rtsp_uri |&#xa;VARCHAR | location | NULL&#xa;JSONB | profile_json |&#xa;BOOLEAN | is_enabled |&#xa;VARCHAR | status |" vertex="1">
+          <mxGeometry height="150" width="245" x="450" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="t_rule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="CAMERA_RULE&#xa;BIGINT | camera_rule_id | PK&#xa;BIGINT | camera_id | FK&#xa;BIGINT | zone_id | FK/NULL&#xa;VARCHAR | rule_code |&#xa;BOOLEAN | is_enabled |&#xa;JSONB | threshold_config |" vertex="1">
+          <mxGeometry height="130" width="245" x="330" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="t_zone" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="ZONE&#xa;BIGINT | zone_id | PK&#xa;BIGINT | camera_id | FK&#xa;VARCHAR | zone_name |&#xa;VARCHAR | zone_type |&#xa;JSONB | geometry_json |" vertex="1">
+          <mxGeometry height="115" width="245" x="710" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="t_role" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="ROLE&#xa;INTEGER | role_id | PK&#xa;VARCHAR | role_name | UK" vertex="1">
+          <mxGeometry height="75" width="230" x="50" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="t_viol" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="VIOLATION&#xa;BIGINT | violation_id | PK&#xa;BIGINT | camera_id | FK&#xa;BIGINT | zone_id | FK/NULL&#xa;VARCHAR | rule_code |&#xa;VARCHAR | status |&#xa;VARCHAR | severity |&#xa;TIMESTAMP | started_at |&#xa;TIMESTAMP | ended_at | NULL&#xa;DECIMAL | mean_confidence | NULL&#xa;DECIMAL | max_confidence | NULL&#xa;JSONB | track_ids |&#xa;TEXT | evidence_path | NULL" vertex="1">
+          <mxGeometry height="235" width="265" x="390" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="t_user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="USER&#xa;BIGINT | user_id | PK&#xa;INTEGER | role_id | FK&#xa;VARCHAR | username | UK&#xa;VARCHAR | password_hash |&#xa;BOOLEAN | is_active |&#xa;TIMESTAMP | created_at |" vertex="1">
+          <mxGeometry height="135" width="230" x="50" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="t_nonrel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3EFE3;strokeColor=#334155;align=left;spacingLeft=6;fontSize=10;" value="Non-Relational Storage Boundary (Out of PostgreSQL)&#xa;• Evidence Snapshots: Stored on local SSD; path persisted in VIOLATION.evidence_path (no BLOBs in DB)&#xa;• Track History: Short-lived TrackState kept in AI memory; only confirmed track_ids stored in VIOLATION.track_ids&#xa;• Model Weights, Datasets &amp; Raw Video: Managed as versioned files outside the operational database" vertex="1">
+          <mxGeometry height="125" width="320" x="50" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="t_alert" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="ALERT&#xa;BIGINT | alert_id | PK&#xa;BIGINT | violation_id | FK&#xa;VARCHAR | severity |&#xa;VARCHAR | status |&#xa;TIMESTAMP | created_at |&#xa;TIMESTAMP | resolved_at | NULL" vertex="1">
+          <mxGeometry height="135" width="265" x="690" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ack" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;align=left;spacingLeft=6;" value="ALERT_ACK&#xa;BIGINT | ack_id | PK&#xa;BIGINT | alert_id | FK&#xa;BIGINT | user_id | FK&#xa;TIMESTAMP | acknowledged_at |&#xa;TEXT | note | NULL" vertex="1">
+          <mxGeometry height="115" width="250" x="330" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="t_cam" style="endArrow=none;html=1;rounded=1;" target="t_rule" value="enables (1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="t_cam" style="endArrow=none;html=1;rounded=1;" target="t_zone" value="defines (1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="t_rule" style="endArrow=none;html=1;" target="t_zone" value="scopes (0..1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="t_cam" style="endArrow=none;html=1;rounded=1;" target="t_viol" value="records (1..0..*)">
+          <mxGeometry relative="1" x="0.7025" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="t_zone" style="endArrow=none;html=1;rounded=1;" target="t_viol" value="occurs in (0..1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="t_role" style="endArrow=none;html=1;" target="t_user" value="assigned to (1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="t_viol" style="endArrow=none;html=1;rounded=1;" target="t_alert" value="raises (1..1..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="t_user" style="endArrow=none;html=1;rounded=1;" target="t_ack" value="performs (1..0..*)">
+          <mxGeometry relative="1" x="-0.7707" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="t_alert" style="endArrow=none;html=1;rounded=1;" target="t_ack" value="acknowledged by (1..0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

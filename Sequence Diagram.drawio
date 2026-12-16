@@ -1,0 +1,181 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="_v9DIALdf00BzXo2ttWh">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" value="Figure 8 — Sequence Diagram: Confirmed Safety Violation" vertex="1">
+          <mxGeometry height="35" width="1420" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="RTSP Camera" vertex="1">
+          <mxGeometry height="50" width="110" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="110" as="sourcePoint" />
+            <mxPoint x="85" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h2" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Frame Ingestion" vertex="1">
+          <mxGeometry height="50" width="115" x="165" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="222" y="110" as="sourcePoint" />
+            <mxPoint x="222" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h3" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Adaptive Scheduler" vertex="1">
+          <mxGeometry height="50" width="125" x="305" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="367" y="110" as="sourcePoint" />
+            <mxPoint x="367" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h4" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="YOLO Detector" vertex="1">
+          <mxGeometry height="50" width="115" x="455" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="512" y="110" as="sourcePoint" />
+            <mxPoint x="512" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h5" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="ByteTrack" vertex="1">
+          <mxGeometry height="50" width="105" x="595" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="647" y="110" as="sourcePoint" />
+            <mxPoint x="647" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h6" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Track-State Memory" vertex="1">
+          <mxGeometry height="50" width="130" x="725" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="110" as="sourcePoint" />
+            <mxPoint x="790" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h7" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Rule Engine" vertex="1">
+          <mxGeometry height="50" width="110" x="880" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="935" y="110" as="sourcePoint" />
+            <mxPoint x="935" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h8" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Event Manager" vertex="1">
+          <mxGeometry height="50" width="115" x="1015" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1070" y="100" as="sourcePoint" />
+            <mxPoint x="1070" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h9" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="50" width="105" x="1150" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l9" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1202" y="110" as="sourcePoint" />
+            <mxPoint x="1202" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h10" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Evidence Store" vertex="1">
+          <mxGeometry height="50" width="110" x="1275" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l10" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1330" y="110" as="sourcePoint" />
+            <mxPoint x="1330" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h11" parent="1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;fontStyle=1;" value="Dashboard" vertex="1">
+          <mxGeometry height="50" width="95" x="1400" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l11" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#94A3B8;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1447" y="110" as="sourcePoint" />
+            <mxPoint x="1447" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" style="endArrow=block;html=1;" value="1. Video frame + timestamp">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="155" as="sourcePoint" />
+            <mxPoint x="222" y="155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" style="endArrow=block;html=1;" value="2. Frame metadata / queue">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="222" y="205" as="sourcePoint" />
+            <mxPoint x="367" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" style="endArrow=block;html=1;" value="3. Select model profile + ROI">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="367" y="255" as="sourcePoint" />
+            <mxPoint x="512" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" style="endArrow=block;html=1;" value="4. Detection boxes + confidence">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="512" y="305" as="sourcePoint" />
+            <mxPoint x="647" y="305" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" style="endArrow=block;html=1;" value="5. Track IDs and associations">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="647" y="355" as="sourcePoint" />
+            <mxPoint x="790" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" style="endArrow=block;html=1;" value="6. Current tracks + history">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="405" as="sourcePoint" />
+            <mxPoint x="935" y="405" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" style="endArrow=block;html=1;strokeColor=#5E8C31;" value="7. Update temporal / zone state">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="935" y="455" as="sourcePoint" />
+            <mxPoint x="790" y="455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" style="endArrow=block;html=1;" value="8. Confirmed candidate + event key">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="935" y="505" as="sourcePoint" />
+            <mxPoint x="1072" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" style="endArrow=block;html=1;" value="9. Persist Violation and Alert">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1072" y="555" as="sourcePoint" />
+            <mxPoint x="1202" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" style="endArrow=block;html=1;" value="10. Save evidence snapshot">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1072" y="605" as="sourcePoint" />
+            <mxPoint x="1330" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" style="endArrow=block;html=1;" value="11. Publish event notification">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1072" y="655" as="sourcePoint" />
+            <mxPoint x="1447" y="655" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontColor=#475569;" value="ByteTrack and Track-State Memory are separate lifelines; PostgreSQL and Evidence Store are separate persistence targets." vertex="1">
+          <mxGeometry height="25" width="1000" x="250" y="745" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

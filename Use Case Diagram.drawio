@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="FjWk1FVrVKvCxr2MlI--">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_box" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1B365D;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;" value="AI-Powered Workplace Safety and Compliance Monitoring System" vertex="1">
+          <mxGeometry height="1060" width="580" x="260" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#334155;" value="Admin" vertex="1">
+          <mxGeometry height="40" width="90" x="20" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="act_officer" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#334155;" value="Safety Officer" vertex="1">
+          <mxGeometry height="40" width="135" x="20" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="act_viewer" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#334155;" value="Viewer" vertex="1">
+          <mxGeometry height="40" width="95" x="35" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="act_cam" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#D1E2D1;strokeColor=#334155;" value="Camera /&#xa;Video Source" vertex="1">
+          <mxGeometry height="50" width="135" x="20" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Manage users and roles" vertex="1">
+          <mxGeometry height="45" width="290" x="450" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Manage cameras&#xa;(add, remove, enable/disable)" vertex="1">
+          <mxGeometry height="55" width="430" x="380" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Configure camera profile&#xa;and enabled rules" vertex="1">
+          <mxGeometry height="55" width="350" x="420" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Configure safety zones&#xa;(ROIs)" vertex="1">
+          <mxGeometry height="55" width="330" x="430" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Configure thresholds" vertex="1">
+          <mxGeometry height="45" width="280" x="455" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="View camera and system status" vertex="1">
+          <mxGeometry height="45" width="340" x="425" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Log in / Log out" vertex="1">
+          <mxGeometry height="45" width="230" x="480" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="View live monitoring" vertex="1">
+          <mxGeometry height="45" width="260" x="465" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="uc9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Inspect evidence snapshot" vertex="1">
+          <mxGeometry height="45" width="310" x="440" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Acknowledge / close violation" vertex="1">
+          <mxGeometry height="45" width="320" x="435" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="uc11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Review event history" vertex="1">
+          <mxGeometry height="45" width="260" x="465" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="uc12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="View active violations&#xa;and alerts" vertex="1">
+          <mxGeometry height="55" width="310" x="440" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="uc13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Detect objects and&#xa;track persons/objects" vertex="1">
+          <mxGeometry height="55" width="310" x="440" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="uc14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Evaluate safety rules&#xa;(12 requirements)" vertex="1">
+          <mxGeometry height="55" width="310" x="440" y="905" as="geometry" />
+        </mxCell>
+        <mxCell id="uc15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Confirm violation, capture&#xa;evidence, raise alert" vertex="1">
+          <mxGeometry height="55" width="340" x="425" y="1005" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" edge="1" parent="1" source="act_admin" style="endArrow=none;html=1;rounded=1;" target="uc12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o7" edge="1" parent="1" source="act_officer" style="endArrow=none;html=1;rounded=1;" target="uc12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" edge="1" parent="1" source="act_viewer" style="endArrow=none;html=1;rounded=1;" target="uc7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" edge="1" parent="1" source="act_viewer" style="endArrow=none;html=1;rounded=1;" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" edge="1" parent="1" source="act_viewer" style="endArrow=none;html=1;rounded=1;" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" edge="1" parent="1" source="act_viewer" style="endArrow=none;html=1;rounded=1;" target="uc12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" edge="1" parent="1" source="act_cam" style="endArrow=none;html=1;" target="uc13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" edge="1" parent="1" source="uc10" style="endArrow=open;dashed=1;html=1;rounded=1;" target="uc12" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc1" edge="1" parent="1" source="uc13" style="endArrow=open;dashed=1;html=1;" target="uc14" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc2" edge="1" parent="1" source="uc14" style="endArrow=open;dashed=1;html=1;" target="uc15" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

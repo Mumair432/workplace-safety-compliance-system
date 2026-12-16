@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="6i-bb6oQ21QHlFUh1ueR">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;" value="Figure 11 — Activity Diagram with Swimlanes" vertex="1">
+          <mxGeometry height="40" width="1640" x="80" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_ai" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A77A8;strokeWidth=1.5;verticalAlign=top;fontSize=16;" value="AI SERVICE" vertex="1">
+          <mxGeometry height="310" width="375" x="25" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_start" parent="sw_ai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D1E2D1;strokeColor=#1B365D;" value="Start" vertex="1">
+          <mxGeometry height="105" width="55" x="15" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ingest" parent="sw_ai" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Ingest CCTV frame&#xa;Decode and timestamp" vertex="1">
+          <mxGeometry height="95" width="115" x="95" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="a_detect" parent="sw_ai" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Detect objects and&#xa;update ByteTrack IDs" vertex="1">
+          <mxGeometry height="95" width="115" x="240" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" edge="1" parent="sw_ai" source="a_start" style="endArrow=classic;html=1;" target="a_ingest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" edge="1" parent="sw_ai" source="a_ingest" style="endArrow=classic;html=1;" target="a_detect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_rule" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8E6C9E;strokeWidth=1.5;verticalAlign=top;fontSize=16;" value="RULE ENGINE" vertex="1">
+          <mxGeometry height="310" width="525" x="415" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_eval" parent="sw_rule" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Evaluate zones, objects,&#xa;pose and temporal history" vertex="1">
+          <mxGeometry height="95" width="120" x="25" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dec" parent="sw_rule" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#1B365D;" value="Rule and persistence&#xa;thresholds satisfied?" vertex="1">
+          <mxGeometry height="165" width="165" x="180" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a_disc" parent="sw_rule" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=#991B1B;" value="Discard candidate /&#xa;continue monitoring" vertex="1">
+          <mxGeometry height="95" width="105" x="405" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" edge="1" parent="sw_rule" source="a_eval" style="endArrow=classic;html=1;" target="a_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" edge="1" parent="sw_rule" source="a_dec" style="endArrow=classic;html=1;" target="a_disc" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_evtmgr" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C99E38;strokeWidth=1.5;verticalAlign=top;fontSize=16;" value="EVENT MANAGER" vertex="1">
+          <mxGeometry height="240" width="320" x="835" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dedup" parent="sw_evtmgr" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="De-duplicate by camera,&#xa;rule and track / zone" vertex="1">
+          <mxGeometry height="90" width="130" x="20" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="a_snap" parent="sw_evtmgr" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Capture evidence snapshot&#xa;and build Violation + Alert" vertex="1">
+          <mxGeometry height="90" width="130" x="170" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" edge="1" parent="sw_evtmgr" source="a_dedup" style="endArrow=classic;html=1;" target="a_snap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_be" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#7BA05B;strokeWidth=1.5;verticalAlign=top;fontSize=16;" value="BACKEND" vertex="1">
+          <mxGeometry height="240" width="315" x="1175" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pers" parent="sw_be" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Persist records in&#xa;PostgreSQL; store evidence path" vertex="1">
+          <mxGeometry height="90" width="130" x="20" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pub" parent="sw_be" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Publish dashboard&#xa;notification (WebSocket)" vertex="1">
+          <mxGeometry height="90" width="125" x="170" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" edge="1" parent="sw_be" source="a_pers" style="endArrow=classic;html=1;" target="a_pub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_off" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#B85450;strokeWidth=1.5;verticalAlign=top;fontSize=16;" value="SAFETY OFFICER" vertex="1">
+          <mxGeometry height="330" width="275" x="1510" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="a_rev" parent="sw_off" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Review alert and evidence" vertex="1">
+          <mxGeometry height="90" width="95" x="15" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ack" parent="sw_off" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="Acknowledge / add note&#xa;(if authorised)" vertex="1">
+          <mxGeometry height="90" width="95" x="120" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end" parent="sw_off" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D1E2D1;strokeColor=#1B365D;strokeWidth=2;" value="End" vertex="1">
+          <mxGeometry height="100" width="42" x="225" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="t12" edge="1" parent="sw_off" source="a_rev" style="endArrow=classic;html=1;" target="a_ack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" edge="1" parent="sw_off" source="a_ack" style="endArrow=classic;html=1;" target="a_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" edge="1" parent="1" source="a_detect" style="endArrow=classic;html=1;" target="a_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" edge="1" parent="1" source="a_disc" style="endArrow=classic;html=1;rounded=1;" target="a_ingest" value="Next frame">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="872" y="105" />
+              <mxPoint x="177" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t7" edge="1" parent="1" source="a_dec" style="endArrow=classic;html=1;rounded=1;" target="a_dedup" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="677" y="425" />
+              <mxPoint x="920" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t9" edge="1" parent="1" source="a_snap" style="endArrow=classic;html=1;" target="a_pers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" edge="1" parent="1" source="a_pub" style="endArrow=classic;html=1;" target="a_rev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

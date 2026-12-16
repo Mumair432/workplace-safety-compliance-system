@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram name="System Architecture" id="0">
+    <mxGraphModel dx="2023" dy="851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp_vid" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;verticalAlign=top;fontStyle=1;" value="Video Sources" vertex="1">
+          <mxGeometry height="120" width="520" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cam1" parent="grp_vid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="IP/CCTV Camera 1&#xa;(RTSP)" vertex="1">
+          <mxGeometry height="65" width="200" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="cam2" parent="grp_vid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="IP/CCTV Camera 2&#xa;(RTSP)" vertex="1">
+          <mxGeometry height="65" width="200" x="280" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;verticalAlign=top;fontStyle=1;" value="AI Monitoring Service" vertex="1">
+          <mxGeometry height="620" width="660" x="160" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="stream_mgr" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Stream Manager&#xa;+ Camera Profiles" vertex="1">
+          <mxGeometry height="65" width="200" x="320" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="scheduler" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Adaptive Inference Scheduler" vertex="1">
+          <mxGeometry height="55" width="280" x="120" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="perception" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Perception Models&#xa;YOLO26s/n, YOLO26-Pose,&#xa;PPE model, Fire/Smoke&#xa;model" vertex="1">
+          <mxGeometry height="105" width="280" x="40" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="bytetrack" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="ByteTrack&#xa;+ Object State Memory" vertex="1">
+          <mxGeometry height="65" width="220" x="160" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="rule_eng" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Spatial-Temporal&#xa;Safety Rule Engine" vertex="1">
+          <mxGeometry height="60" width="200" x="170" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="evt_mgr" parent="grp_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Event Manager&#xa;(confirm, deduplicate,&#xa;evidence)" vertex="1">
+          <mxGeometry height="75" width="240" x="150" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="grp_ai" source="stream_mgr" style="endArrow=classic;html=1;rounded=1;" target="scheduler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="grp_ai" source="scheduler" style="endArrow=classic;html=1;rounded=1;" target="perception" value="model selection / frequency">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="grp_ai" source="scheduler" style="endArrow=classic;dashed=1;html=1;rounded=1;" target="perception">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="grp_ai" source="perception" style="endArrow=classic;html=1;rounded=1;" target="bytetrack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="grp_ai" source="bytetrack" style="endArrow=classic;dashed=1;html=1;rounded=1;" target="scheduler" value="track state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="grp_ai" source="bytetrack" style="endArrow=classic;html=1;rounded=1;" target="rule_eng">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="grp_ai" source="rule_eng" style="endArrow=classic;html=1;rounded=1;" target="evt_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_app" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;verticalAlign=top;fontStyle=1;" value="Application Layer" vertex="1">
+          <mxGeometry height="260" width="880" x="20" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="fastapi" parent="grp_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="FastAPI Backend&#xa;REST + WebSocket" vertex="1">
+          <mxGeometry height="70" width="200" x="410" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="rbac" parent="grp_app" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Authentication + RBAC" vertex="1">
+          <mxGeometry height="55" width="240" x="40" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="grp_app" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E8EEF5;strokeColor=#334155;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="75" width="110" x="315" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_store" parent="grp_app" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E8EEF5;strokeColor=#334155;" value="Evidence Store&#xa;(snapshot files)" vertex="1">
+          <mxGeometry height="75" width="150" x="465" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="grp_app" source="fastapi" style="endArrow=classic;html=1;rounded=1;" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="grp_app" source="fastapi" style="endArrow=classic;html=1;rounded=1;" target="rbac">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="grp_app" source="fastapi" style="endArrow=classic;html=1;rounded=1;" target="ev_store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pres" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;verticalAlign=top;fontStyle=1;" value="Presentation Layer" vertex="1">
+          <mxGeometry height="170" width="240" x="930" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="grp_pres" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#334155;" value="Web Dashboard&#xa;React / Next.js" vertex="1">
+          <mxGeometry height="75" width="180" x="30" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="cam1" style="endArrow=classic;html=1;rounded=1;" target="stream_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="cam2" style="endArrow=classic;html=1;rounded=1;" target="stream_mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="evt_mgr" style="endArrow=classic;html=1;rounded=1;" target="fastapi" value="events + snapshots">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="fastapi" style="endArrow=classic;html=1;rounded=1;" target="stream_mgr" value="profiles, zones, thresholds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="fastapi" style="endArrow=classic;startArrow=classic;html=1;rounded=1;" target="dash" value="HTTPS / WebSocket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="dash" style="endArrow=classic;html=1;rounded=1;" target="fastapi" value="camera, zone, rule config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

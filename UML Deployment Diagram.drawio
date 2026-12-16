@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="a87elpdRAIy4pro0raiN">
+    <mxGraphModel dx="1072" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;" value="UML DEPLOYMENT DIAGRAM — WORKPLACE SAFETY MONITORING (PROTOTYPE)" vertex="1">
+          <mxGeometry height="35" width="1280" x="60" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cam1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;verticalAlign=top;fontStyle=1;" value="«edge device»&#xa;IP / CCTV Camera 1 (Warehouse Profile)" vertex="1">
+          <mxGeometry height="145" width="460" x="100" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cam1" parent="n_cam1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;" value="«artifact» Camera Firmware &amp; RTSP Server&#xa;&#xa;H.264/H.265 Video Stream · Port 554" vertex="1">
+          <mxGeometry height="80" width="350" x="55" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cam2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;verticalAlign=top;fontStyle=1;" value="«edge device»&#xa;IP / CCTV Camera 2 (PPE / Restricted Profile)" vertex="1">
+          <mxGeometry height="145" width="460" x="810" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cam2" parent="n_cam2" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;" value="«artifact» Camera Firmware &amp; RTSP Server&#xa;&#xa;H.264/H.265 Video Stream · Port 554" vertex="1">
+          <mxGeometry height="80" width="350" x="55" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gpu" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1B365D;strokeWidth=1.5;verticalAlign=top;fontStyle=1;" value="«executionEnvironment»&#xa;AI Processing Server — Single GPU Workstation (Co-located Prototype Host)" vertex="1">
+          <mxGeometry height="510" width="1170" x="100" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ai" parent="n_gpu" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="«artifact» AI Monitoring Service (Python / PyTorch / CUDA / OpenCV)&#xa;&#xa;• RTSP Stream Manager &amp; Frame Decoder&#xa;• Adaptive Multi-Camera Scheduler (L1–L5, P0–P3)&#xa;• YOLO26s, YOLO26-Pose, PPE &amp; Fire/Smoke Models&#xa;• ByteTrack + In-Memory TrackState &amp; Safety Rule Engine&#xa;• Violation De-duplication &amp; Event Manager" vertex="1">
+          <mxGeometry height="185" width="520" x="30" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a_api" parent="n_gpu" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1B365D;" value="«artifact» Backend API Server (Python / FastAPI / Uvicorn)&#xa;&#xa;• HTTPS REST API &amp; WebSocket Event Publisher&#xa;• Authentication &amp; RBAC (Admin / Safety Officer / Viewer)&#xa;• Camera, Zone, Rule &amp; Threshold Configuration API&#xa;• Event/Alert Management &amp; Authorised Evidence Proxy" vertex="1">
+          <mxGeometry height="185" width="520" x="620" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pg" parent="n_gpu" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;" value="«artifact» PostgreSQL Database&#xa;&#xa;• Operational Tables Only:&#xa;Role, User, Camera, Zone,&#xa;Camera_Rule, Violation,&#xa;Alert, Alert_Ack" vertex="1">
+          <mxGeometry height="165" width="350" x="30" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ssd" parent="n_gpu" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;" value="«artifact» Evidence File Storage (Local SSD)&#xa;&#xa;• Confirmed Violation Snapshots&#xa;(JPEG/PNG files on disk)&#xa;• Referenced via file_path URI&#xa;• Model weights &amp; datasets on disk" vertex="1">
+          <mxGeometry height="165" width="350" x="410" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="a_web" parent="n_gpu" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;" value="«artifact» React Web Server (Next.js)&#xa;&#xa;• Serves SPA / Dashboard UI&#xa;• Live View, Active Alerts,&#xa;History, Zone Editor,&#xa;System Health Views" vertex="1">
+          <mxGeometry height="165" width="350" x="790" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" edge="1" parent="n_gpu" source="a_ai" style="endArrow=classic;startArrow=classic;html=1;" target="a_api" value="Local IPC / HTTP (events &amp; profile sync)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" edge="1" parent="n_gpu" source="a_api" style="endArrow=classic;html=1;rounded=1;" target="a_pg" value="TCP / SQL (localhost:5432)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" edge="1" parent="n_gpu" source="a_ai" style="endArrow=classic;html=1;rounded=1;" target="a_ssd" value="Local Disk I/O (write snapshot)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" edge="1" parent="n_gpu" source="a_api" style="endArrow=classic;html=1;rounded=1;" target="a_ssd" value="Local File Read (auth)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" edge="1" parent="n_gpu" source="a_api" style="endArrow=classic;startArrow=classic;html=1;" target="a_web" value="Local HTTP / Proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n_client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;verticalAlign=top;fontStyle=1;" value="«client device»&#xa;Client Devices (Admin, Safety Officer &amp; Viewer Workstations)" vertex="1">
+          <mxGeometry height="150" width="860" x="255" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="a_browser" parent="n_client" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;" value="«artifact» Modern Web Browser (Role-Scoped Dashboard Client)&#xa;&#xa;Admin (full config &amp; health) · Safety Officer (acknowledge &amp; monitor) · Viewer (read-only)&#xa;No local AI inference or direct RTSP/DB access" vertex="1">
+          <mxGeometry height="80" width="710" x="75" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" edge="1" parent="1" source="n_cam1" style="endArrow=classic;html=1;rounded=1;" target="n_gpu" value="«protocol» RTSP / TCP over Wired Ethernet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" edge="1" parent="1" source="n_cam2" style="endArrow=classic;html=1;rounded=1;" target="n_gpu" value="«protocol» RTSP / TCP over Wired Ethernet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p8" edge="1" parent="1" source="n_gpu" style="endArrow=classic;startArrow=classic;html=1;" target="n_client" value="«protocol» HTTPS (UI assets) &amp; HTTPS REST + WebSocket (LAN)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
